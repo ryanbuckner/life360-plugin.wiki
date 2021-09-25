@@ -40,21 +40,21 @@ This plugin is not endorsed or associated with Life360
 1) Support for only 1 Circle. This must be the first Circle in your account
 2) Multiple devices that each represent users in your Circle
 3) Custom device states
-  - Unique Member ID 
-  - First Name
-  - Last Name
-  - Phone Number 
-  - Email Address
-  - Avatar (http address) 
-  - Battery % 
-  - Battery is charging or not
-  - Latitude 
-  - Longitude
-  - Current Geofence
-  - Closest known address 
-  - Wifi connected or not
-  - Location Since Timestamp
-  - Last API update 
+>   - Unique Member ID 
+>   - First Name
+>   - Last Name
+>   - Phone Number 
+>   - Email Address
+>   - Avatar (http address) 
+>   - Battery % 
+>   - Battery is charging or not
+>   - Latitude 
+>   - Longitude
+>   - Current Geofence
+>   - Closest known address 
+>   - Wifi connected or not
+>   - Location Since Timestamp
+>   - Last API update 
 
 #### Installation
 
