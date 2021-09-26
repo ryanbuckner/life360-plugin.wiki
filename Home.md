@@ -58,9 +58,6 @@ This plugin is not endorsed or associated with Life360
 
 #### Installation
 
-Before installation, please install the geopy library using the following command: 
-`sudo pip install geopy`
-
 Download the Life360.indigoPlugin file and double click it
 
 ###### Plugin Config 
