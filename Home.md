@@ -1,5 +1,3 @@
-# Welcome to the life360-plugin wiki!
-
 # life360-indigo-plugin
 ## life360-indigo-plugin
 This Indigo Plugin provides a way to connect Indigo to your Life360.com family tracking information. This plugin is only supported for [Indigo Domotics Software ](http://www.indigodomo.com)
@@ -31,7 +29,7 @@ More information can be found about Life360 [here](https://www.life360.com/suppo
 
 The plugin is my first attempt at an Indigo plugin, based on a script I wrote to update variables in Indigo. The Life360 api example was leveraged from the work done by [harperreed](https://github.com/harperreed/life360-python) 
 
-This version has not been testedby any other users but myself.  It is my first plugin so I look forward to the community adding more features and error handling before it's place in the Indigodomo Plugin Store. More information will be listed [on the GitHub Wiki](https://github.com/ryanbuckner/life360-plugin/wiki) or in the Indigo [Forums](https://forums.indigodomo.com/viewforum.php?f=363)
+This version has not been testedby any other users but myself.  It is my first plugin so I look forward to the community adding more features and error handling before it's place in the Indigodomo Plugin Store. More informaton will be listed [on the GitHub Wiki](https://github.com/ryanbuckner/life360-plugin/wiki)
 
 This plugin is not endorsed or associated with Life360 
 
@@ -40,21 +38,23 @@ This plugin is not endorsed or associated with Life360
 1) Support for only 1 Circle. This must be the first Circle in your account
 2) Multiple devices that each represent users in your Circle
 3) Custom device states
->   - Unique Member ID 
->   - First Name
->   - Last Name
->   - Phone Number 
->   - Email Address
->   - Avatar (http address) 
->   - Battery % 
->   - Battery is charging or not
->   - Latitude 
->   - Longitude
->   - Current Geofence
->   - Closest known address 
->   - Wifi connected or not
->   - Location Since Timestamp
->   - Last API update 
+  - Unique Member ID 
+  - First Name
+  - Last Name
+  - Phone Number 
+  - Email Address
+  - Avatar (http address) 
+  - Battery % 
+  - Battery is charging or not
+  - Latitude 
+  - Longitude
+  - Current Geofence
+  - Closest known address 
+  - Wifi connected or not
+  - Is Driving (boolean determined by speed)
+  - Speed (raw Life360 speed * 2.2)
+  - Location Since Timestamp
+  - Last API update 
 
 #### Installation
 
@@ -65,7 +65,7 @@ Download the Life360.indigoPlugin file and double click it
   - Username: your life360 username (email address). Any account holder in the Circle can use their account. If you don't have a username or password, you can initiate a password change in the app 
   - Password: your life360 password
   - Authentication Token: Leave this value alone
-  - Refresh Rate: This is the time (in minutes) between API calls to refresh device states. It's recommended to keep this rate at 3 minutes or more
+  - Refresh Rate: This is the time (in seonds) between API calls to refresh device states. It's recommended to keep this rate at 15 seconds or more
 
 The Plugin Config Dialog should not close unless your username and password are authenticated.  Check the Event Log for any errors. 
 
@@ -84,7 +84,6 @@ As this is the first version of my first plugin, so usage is at your own risk ! 
 
 ### Troubleshooting:
 
-If someone changes their name in Life360, you will have to go into their device and reselect them from the dropdown
-
-
-
+- If someone changes their name in Life360, you will have to go into their device and reselect them from the dropdown if you make any other changes to the device.
+- member_is_driving is a derived boolean based on the Life360 speed for that member. The raw isDriving status is always returned as 0, so it's ignored
+- The Life360 raw speed is a number that appears to be the actual speed in MPH diveded by 2.2. This plugin attemps to correct that, but it's an estimate. -1 or 0 means not moving fast enough to register
